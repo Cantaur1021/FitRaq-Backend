@@ -4,9 +4,10 @@ services:
   db:
     image: postgres:15
     environment:
-      - POSTGRES_DB=my_django_db
-      - POSTGRES_USER=my_db_user
-      - POSTGRES_PASSWORD=supersecretpassword
+      # Pulls these values directly from the .env file
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
@@ -20,11 +21,12 @@ services:
     depends_on:
       - db
     environment:
-      - DB_NAME=my_django_db
-      - DB_USER=my_db_user
-      - DB_PASSWORD=supersecretpassword
-      - DB_HOST=db
-      - DB_PORT=5432
+      # Maps the web variables to the same .env values
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=${DB_HOST}   # Now pulls from .env
+      - DB_PORT=${DB_PORT}   # Now pulls from .env
 
 volumes:
   postgres_data:
